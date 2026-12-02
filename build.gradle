@@ -1,0 +1,25 @@
+plugins {
+    id 'fabric-loom' version '1.5-SNAPSHOT'
+}
+version = project.mod_version
+group = 'com.animstudio'
+base { archivesName = 'animstudio' }
+// Плоская структура: все .java и два .json лежат в корне, папки не нужны
+sourceSets {
+    main {
+        java { srcDirs = ['.']; include '*.java' }
+        resources { srcDirs = ['.']; include 'fabric.mod.json', 'animstudio.mixins.json' }
+    }
+}
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+}
+processResources {
+    inputs.property "version", project.version
+    filesMatching("fabric.mod.json") { expand "version": project.version }
+}
+tasks.withType(JavaCompile).configureEach { it.options.release = 17 }
+java { withSourcesJar(); sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
